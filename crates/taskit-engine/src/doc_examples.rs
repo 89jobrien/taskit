@@ -79,6 +79,11 @@ pub fn extract_examples(markdown: &str) -> Vec<Example> {
 
 /// Run every compilable `CLAUDE.md` example in the workspace.
 pub fn run(ctx: &Ctx) -> Result<(), TaskitError> {
+    if !ctx.root.join("Cargo.toml").is_file() {
+        taskit_output::taskit_skip!("doc-examples: no Cargo.toml at workspace root");
+        return Ok(());
+    }
+
     taskit_output::taskit_progress!("Compiling CLAUDE.md Rust examples...");
 
     let members = CargoMetadataSource {
