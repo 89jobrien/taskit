@@ -125,7 +125,14 @@ pub(crate) fn run_from_config_internal(
 /// The `cmd` syntax mirrors taskit's CLI subcommands:
 /// `"fmt --check"`, `"lint"`, `"test"`, `"coverage"`, `"compile-tests"`,
 /// `"check-deps"`, `"check-protocol-drift"`, `"self-check"`.
-// TODO(#35): parse configured CI commands strictly and reject unsupported trailing arguments.
+/// Trailing arguments each CI step command accepts. Any other argument is rejected.
+fn allowed_args(sub: &str) -> &'static [&'static str] {
+    match sub {
+        "fmt" => &["--check"],
+        _ => &[],
+    }
+}
+
 fn dispatch_cmd<'a>(
     cmd: &str,
     ctx: &'a Ctx,
@@ -133,6 +140,17 @@ fn dispatch_cmd<'a>(
 ) -> Result<Box<dyn FnOnce() -> Result<(), TaskitError> + 'a>, TaskitError> {
     let parts: Vec<&str> = cmd.split_whitespace().collect();
     let sub = *parts.first().unwrap_or(&"");
+    let allowed = allowed_args(sub);
+    if let Some(bad) = parts
+        .iter()
+        .skip(1)
+        .copied()
+        .find(|arg| !allowed.contains(arg))
+    {
+        return Err(TaskitError::other(format!(
+            "unsupported argument {bad:?} for ci step {sub:?}"
+        )));
+    }
     let f: Box<dyn FnOnce() -> Result<(), TaskitError> + 'a> = match sub {
         "fmt" => {
             let check = parts.contains(&"--check");
@@ -152,7 +170,6 @@ fn dispatch_cmd<'a>(
         "check-protocol-drift" => Box::new(move || protocol::drift::run(ctx, false, false, false)),
         "self-check" => Box::new(dev_setup::self_check),
         "health" => Box::new(move || crate::health::run(ctx, false, false, false)),
-        // TODO(#3): include the existing health safety gate in generated and repository CI.
         "health-gate" => Box::new(move || crate::health::run(ctx, false, false, true)),
         other => {
             return Err(TaskitError::other(format!(
@@ -343,6 +360,14 @@ mod tests {
         let ctx = Ctx::test();
         assert!(dispatch_cmd("fmt --check", &ctx, false).is_ok());
         assert!(dispatch_cmd("fmt", &ctx, false).is_ok());
+    }
+
+    #[test]
+    fn dispatch_cmd_rejects_unsupported_trailing_args() {
+        let ctx = Ctx::test();
+        assert!(dispatch_cmd("fmt --fix", &ctx, false).is_err());
+        assert!(dispatch_cmd("lint --fix", &ctx, false).is_err());
+        assert!(dispatch_cmd("test extra", &ctx, false).is_err());
     }
 
     // --- run_from_config with empty steps ---
