@@ -148,6 +148,11 @@ impl InitPlan {
                 cmd: "check-protocol-drift".into(),
                 gate: false,
             },
+            CiStepPlan {
+                name: "health-gate".into(),
+                cmd: "health-gate".into(),
+                gate: false,
+            },
         ]
     }
 }
