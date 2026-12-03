@@ -127,6 +127,11 @@ name = "check-protocol-drift"
 cmd = "check-protocol-drift"
 gate = false
 
+[[ci.steps]]
+name = "health-gate"
+cmd = "health-gate"
+gate = false
+
 # Metric thresholds for `taskit inspect`. CLI flags override these.
 #
 # [inspect]

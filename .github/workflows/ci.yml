@@ -34,7 +34,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
 
       - name: Install taskit
-        run: cargo install --path .
+        run: cargo install --locked --path .
 
       - name: Run CI pipeline
         run: taskit check ci --fail-fast
