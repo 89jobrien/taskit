@@ -20,12 +20,12 @@
     {
       "name": "taskit-engine-command",
       "path": "crates/taskit-engine/src/command.rs",
-      "hash": "2f120975a81eae719bdbcc4acc7bd12b09cc4a8d4e223ece1acb57f3d50af6f5"
+      "hash": "254f5fcd975d8608d2dc928805ecee8c7e88fb8bc988dc486a10463ab451ee6b"
     },
     {
       "name": "taskit-engine-discovery",
       "path": "crates/taskit-engine/src/discovery.rs",
-      "hash": "7ba62cc8959ef60cafffbc387a55c98dc3c32ab698bf0da56aa60d6174bd00fc"
+      "hash": "2358682a33412588f52a97704aa5f89f8c4162dcd8428aeb5d3c073a0cfa49a9"
     },
     {
       "name": "taskit-output-sink",
@@ -40,7 +40,7 @@
     {
       "name": "taskit-init-plan",
       "path": "crates/taskit-init/src/plan.rs",
-      "hash": "86f2a48d82522171246794d221b91bf6e48bd881b424f65421f9d4940d4ccf91"
+      "hash": "e84e1bf13e885de6fbc3bcf4c34d24eb57934322c6561d87f9bf50b0aff29db0"
     }
   ]
 }
