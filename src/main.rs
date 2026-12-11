@@ -17,9 +17,9 @@ use taskit_engine::changelog::ChangelogMode;
 use taskit_engine::command::{
     Audit, Bench, Bootstrap, Build, Changelog, CheckDeps, CheckFreshness, CheckProtocolDrift,
     CheckProtocolSites, Ci, Clean, Command, CompileTests, Coverage, Dedupe, DevSetup, DocExamples,
-    Drift, Flow, FlowAction, Fmt, Fuzz, Health, Inspect, InstallHooks, Lint, Patch, PreCommit,
-    PrePush, Proptest, Publish, Quick, Release, SelfCheck, SelfInstall, SelfTest, SnapshotReview,
-    Test, TestReport, TodoSync, Update, UpdateClaudeVersion, Version,
+    Drift, Flow, FlowAction, Fmt, Fuzz, Health, Inspect, Install, InstallHooks, Lint, Patch,
+    PreCommit, PrePush, Proptest, Publish, Quick, Release, SelfCheck, SelfInstall, SelfTest,
+    SnapshotReview, Test, TestReport, TodoSync, Update, UpdateClaudeVersion, Version,
 };
 use taskit_engine::ctx::Ctx;
 use taskit_engine::patch;
