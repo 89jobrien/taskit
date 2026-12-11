@@ -159,12 +159,32 @@ pub fn pre_commit(ctx: &Ctx) -> Result<(), TaskitError> {
     Ok(())
 }
 
+/// Verify the protocol lockfile. On drift, regenerate it and amend HEAD.
+fn check_protocol_drift(ctx: &Ctx) -> Result<(), TaskitError> {
+    if let Err(e) = crate::protocol::drift::run(ctx, false, false, false) {
+        taskit_output::taskit_err!("protocol-drift check failed: {e}");
+        taskit_output::taskit_progress!("self-healing: updating protocol lockfile...");
+        crate::protocol::drift::run(ctx, true, false, false)?;
+        taskit_output::taskit_progress!("re-checking protocol drift...");
+        crate::protocol::drift::run(ctx, false, false, false)?;
+        // Stage and amend the lockfile into the current commit
+        let sh = &ctx.sh;
+        ctx.run(cmd!(sh, "git add taskit-protocol.lock"))?;
+        ctx.run(cmd!(sh, "git commit --amend --no-edit"))?;
+        taskit_output::taskit_ok!("protocol lockfile updated and amended into commit");
+    }
+    Ok(())
+}
+
 /// Run pre-push checks on affected crates.
 pub fn pre_push(ctx: &Ctx) -> Result<(), TaskitError> {
     let sh = &ctx.sh;
     let ws = ctx.ws();
     let cov = ctx.cov();
     taskit_output::taskit_progress!("Running pre-push checks...");
+    // Drift runs before the affected-crate early return and the cache check,
+    // so a stale lockfile is caught even when no Rust crate is affected.
+    check_protocol_drift(ctx)?;
     let affected = crate::affected::detect(sh, ws)?;
     if affected.is_empty() {
         taskit_output::taskit_skip!("No affected Rust crates, skipping.");
@@ -218,19 +238,6 @@ pub fn pre_push(ctx: &Ctx) -> Result<(), TaskitError> {
             crate::testing::coverage::run(ctx, &c.crate_name, c.threshold())?;
         }
     }
-    if let Err(e) = crate::protocol::drift::run(ctx, false, false, false) {
-        taskit_output::taskit_err!("protocol-drift check failed: {e}");
-        taskit_output::taskit_progress!("self-healing: updating protocol lockfile...");
-        crate::protocol::drift::run(ctx, true, false, false)?;
-        taskit_output::taskit_progress!("re-checking protocol drift...");
-        crate::protocol::drift::run(ctx, false, false, false)?;
-        // Stage and amend the lockfile into the current commit
-        let sh = &ctx.sh;
-        ctx.run(cmd!(sh, "git add taskit-protocol.lock"))?;
-        ctx.run(cmd!(sh, "git commit --amend --no-edit"))?;
-        taskit_output::taskit_ok!("protocol lockfile updated and amended into commit");
-    }
-
     if !ctx.dry_run {
         save_pre_push_cache(&PrePushCache {
             head_sha: sha,

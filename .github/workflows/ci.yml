@@ -16,6 +16,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Install system dependencies
         run: sudo apt-get install -y protobuf-compiler
@@ -32,7 +34,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
 
       - name: Install taskit
-        run: cargo install --path .
+        run: cargo install --locked --path .
 
       - name: Run CI pipeline
         run: taskit check ci --fail-fast
