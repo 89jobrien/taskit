@@ -1,8 +1,8 @@
 {
-  "date": "2026-08-18",
+  "date": "2026-12-11",
   "tests": {
-    "total": 765,
-    "passed": 765,
+    "total": 862,
+    "passed": 862,
     "failed": 0,
     "skipped": 0
   },
@@ -10,14 +10,14 @@
     "warnings": 0,
     "errors": 0
   },
-  "todo_fixme": 15,
+  "todo_fixme": 34,
   "safety": {
-    "unwrap_count": 718,
-    "warn_count": 2
+    "unwrap_count": 854,
+    "warn_count": 6
   },
   "coverage": null,
-  "ci_duration_ms": 7287.0,
+  "ci_duration_ms": null,
   "crates": 11,
   "versions_consistent": false,
-  "version": "0.8.0"
+  "version": "0.10.0"
 }
