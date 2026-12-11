@@ -1,0 +1,12 @@
+name: pr-triage
+
+on:
+  pull_request:
+    types: [opened]
+
+jobs:
+  triage:
+    permissions:
+      contents: read
+      pull-requests: write
+    uses: 89jobrien/.github/.github/workflows/pr-triage.yml@main

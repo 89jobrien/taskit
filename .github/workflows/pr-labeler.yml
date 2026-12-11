@@ -1,0 +1,12 @@
+name: pr-labeler
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+jobs:
+  labeler:
+    permissions:
+      contents: read
+      pull-requests: write
+    uses: 89jobrien/.github/.github/workflows/pr-labeler.yml@main
