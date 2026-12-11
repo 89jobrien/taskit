@@ -1,0 +1,17 @@
+name: cargo-audit
+
+on:
+  schedule:
+    - cron: "30 4 * * 1"
+  push:
+    paths: [Cargo.lock, Cargo.toml]
+  pull_request:
+    paths: [Cargo.lock, Cargo.toml]
+  workflow_dispatch:
+
+jobs:
+  audit:
+    permissions:
+      contents: read
+      issues: write
+    uses: 89jobrien/.github/.github/workflows/cargo-audit.yml@main

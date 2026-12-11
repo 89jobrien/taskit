@@ -1,0 +1,14 @@
+name: ci-watchdog
+
+on:
+  schedule:
+    - cron: "30 5 * * *"
+  workflow_dispatch:
+
+jobs:
+  watchdog:
+    permissions:
+      contents: read
+      issues: write
+      actions: read
+    uses: 89jobrien/.github/.github/workflows/ci-watchdog.yml@main

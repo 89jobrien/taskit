@@ -1,0 +1,42 @@
+rust:
+  - changed-files:
+      - any-glob-to-any-file: ['crates/**']
+taskit-core:
+  - changed-files:
+      - any-glob-to-any-file: ['crates/taskit-core/**']
+taskit-crux:
+  - changed-files:
+      - any-glob-to-any-file: ['crates/taskit-crux/**']
+taskit-engine:
+  - changed-files:
+      - any-glob-to-any-file: ['crates/taskit-engine/**']
+taskit-init:
+  - changed-files:
+      - any-glob-to-any-file: ['crates/taskit-init/**']
+taskit-macros:
+  - changed-files:
+      - any-glob-to-any-file: ['crates/taskit-macros/**']
+taskit-output:
+  - changed-files:
+      - any-glob-to-any-file: ['crates/taskit-output/**']
+taskit-testing:
+  - changed-files:
+      - any-glob-to-any-file: ['crates/taskit-testing/**']
+taskit-tui:
+  - changed-files:
+      - any-glob-to-any-file: ['crates/taskit-tui/**']
+taskit-types:
+  - changed-files:
+      - any-glob-to-any-file: ['crates/taskit-types/**']
+ci:
+  - changed-files:
+      - any-glob-to-any-file: ['.github/workflows/**', '.github/actions/**']
+docs:
+  - changed-files:
+      - any-glob-to-any-file: ['**/*.md']
+deps:
+  - changed-files:
+      - any-glob-to-any-file: ['Cargo.toml', 'Cargo.lock', 'crates/*/Cargo.toml']
+tests:
+  - changed-files:
+      - any-glob-to-any-file: ['tests/**', 'crates/*/tests/**']

@@ -1,0 +1,12 @@
+name: dependabot-auto-merge
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  auto-merge:
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: 89jobrien/.github/.github/workflows/dependabot-auto-merge.yml@main
