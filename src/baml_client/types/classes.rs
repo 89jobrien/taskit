@@ -6,23 +6,23 @@
 //! Generated class types.
 
 use super::*;
-use baml::{BamlDecode, BamlEncode};
+use baml::{
+    __internal::serde::{Deserialize, Serialize},
+    BamlDecode, BamlEncode,
+};
 
 /// A single file with merge conflicts awaiting resolution.
 
-#[derive(Debug, Clone, Default, BamlEncode, BamlDecode)]
-
+#[derive(Debug, Clone, Default, BamlEncode, BamlDecode, Serialize, Deserialize)]
+#[serde(crate = "::baml::__internal::serde")]
 pub struct ConflictInput {
     pub path: String,
-
     pub ours: String,
-
     pub theirs: String,
-
     pub base: Option<String>,
 }
 
-impl AsRef<ConflictInput> for ConflictInput {
+impl ::std::convert::AsRef<ConflictInput> for ConflictInput {
     fn as_ref(&self) -> &ConflictInput {
         self
     }
@@ -30,15 +30,14 @@ impl AsRef<ConflictInput> for ConflictInput {
 
 /// Outcome for a batch of conflicts.
 
-#[derive(Debug, Clone, Default, BamlEncode, BamlDecode)]
-
+#[derive(Debug, Clone, Default, BamlEncode, BamlDecode, Serialize, Deserialize)]
+#[serde(crate = "::baml::__internal::serde")]
 pub struct ConflictResolution {
     pub resolved: Vec<ResolvedConflict>,
-
     pub needs_human: Vec<String>,
 }
 
-impl AsRef<ConflictResolution> for ConflictResolution {
+impl ::std::convert::AsRef<ConflictResolution> for ConflictResolution {
     fn as_ref(&self) -> &ConflictResolution {
         self
     }
@@ -46,19 +45,16 @@ impl AsRef<ConflictResolution> for ConflictResolution {
 
 /// A file with its conflict fully resolved.
 
-#[derive(Debug, Clone, Default, BamlEncode, BamlDecode)]
-
+#[derive(Debug, Clone, Default, BamlEncode, BamlDecode, Serialize, Deserialize)]
+#[serde(crate = "::baml::__internal::serde")]
 pub struct ResolvedConflict {
     pub path: String,
-
     pub content: String,
-
     pub confidence: f64,
-
     pub rationale: String,
 }
 
-impl AsRef<ResolvedConflict> for ResolvedConflict {
+impl ::std::convert::AsRef<ResolvedConflict> for ResolvedConflict {
     fn as_ref(&self) -> &ResolvedConflict {
         self
     }

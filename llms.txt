@@ -1,0 +1,59 @@
+# taskit
+
+> Config-driven CI pipeline runner with affected-crate detection, protocol-drift tracking,
+> and pipeline orchestration for Rust workspaces.
+
+taskit runs quality gates (`fmt`, `clippy`, `nextest`, ...) as a configurable pipeline, detects
+which crates a change affects, tracks protocol drift, and orchestrates release flow for Rust
+workspaces. Install with `cargo install taskit` and run it from the root of any Rust workspace.
+
+- Common commands: `taskit check fmt`, `taskit check lint`, `taskit test run`,
+  `taskit check ci`, `taskit check quick`, `taskit changelog preview`
+- Subcommands are grouped by category: `dev` (build/cleanup/setup), `check` (fmt/lint/CI),
+  `test`, `flow`, `protocol`, `changelog`, ...
+- Source: https://github.com/89jobrien/taskit
+
+## User guide (docs/src)
+
+- [Introduction](docs/src/README.md)
+- [Architecture overview](docs/src/architecture/overview.md)
+- [Installation](docs/src/getting-started/installation.md)
+- [Your first workspace](docs/src/getting-started/first-workspace.md)
+- [Book summary](docs/src/SUMMARY.md): full table of contents
+
+### Guides
+
+- [Quality gates and CI](docs/src/guides/quality-ci.md)
+- [Testing](docs/src/guides/testing.md)
+- [Flow (branch promotion)](docs/src/guides/flow.md)
+- [Protocol drift](docs/src/guides/protocol.md)
+- [Health](docs/src/guides/health.md)
+- [Dashboard](docs/src/guides/dashboard.md)
+
+### Reference
+
+- [CLI](docs/src/reference/cli.md)
+- [Configuration](docs/src/reference/configuration.md)
+- [CI pipeline](docs/src/reference/ci-pipeline.md)
+- [Output formats](docs/src/reference/output-formats.md)
+
+### Crates
+
+- [taskit](docs/src/crates/taskit.md) -- CLI crate
+- [taskit-core](docs/src/crates/taskit-core.md)
+- [taskit-engine](docs/src/crates/taskit-engine.md)
+- [taskit-output](docs/src/crates/taskit-output.md)
+- [taskit-types](docs/src/crates/taskit-types.md)
+- [taskit-crux](docs/src/crates/taskit-crux.md)
+- [taskit-init](docs/src/crates/taskit-init.md)
+- [taskit-macros](docs/src/crates/taskit-macros.md)
+- [taskit-testing](docs/src/crates/taskit-testing.md)
+- [taskit-tui](docs/src/crates/taskit-tui.md)
+- [xtask](docs/src/crates/xtask.md)
+
+## Internal notes (not user documentation)
+
+- `docs/designs/` -- design documents per feature
+- `docs/plans/` -- roadmaps and versioned plans
+- `docs/ideas/` -- unimplemented ideas
+- [Unreleased release notes](docs/release-notes-unreleased.md)

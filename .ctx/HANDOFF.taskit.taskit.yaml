@@ -1,6 +1,6 @@
 project: taskit
 id: taskit
-updated: 20261007.031009
+updated: 2026-11-24
 items:
 - id: taskit-1
   doob_uuid: null
@@ -33,19 +33,9 @@ items:
   extra: []
 log:
 - date: '20261007.031009'
+  summary: Gated Cruxfile generation in taskit init behind InitPlan.crux (xtask-style opt-in); renamed output Cruxfile -> ci.crux to match existing convention. 70/70 taskit-init tests pass, clippy clean. Broader crux Cargo-feature + --flag gating designed but not yet implemented (see open item).
+  commits: []
   session: 3
-  summary: >-
-    Gated Cruxfile generation in taskit init behind InitPlan.crux (xtask-style opt-in);
-    renamed output Cruxfile -> ci.crux to match existing convention. 70/70 taskit-init tests
-    pass, clippy clean. Broader crux Cargo-feature + --flag gating designed but not yet
-    implemented (see open item).
-- date: 2026-09-30
-  summary: done=0 running=0 pending=17 blocked=0
-  commits:
-  - sha: 71aef4e
-    branch: develop
-  - sha: 80d2a35
-    branch: develop
 - date: '20260915.204047'
   summary: done=81 running=0 pending=27 blocked=0
   commits:
@@ -68,4 +58,11 @@ log:
   - sha: f4897d9
     branch: develop
   - sha: 7bc91ba
+    branch: develop
+- date: 2026-09-30
+  summary: done=0 running=0 pending=17 blocked=0
+  commits:
+  - sha: 71aef4e
+    branch: develop
+  - sha: 80d2a35
     branch: develop

@@ -53,6 +53,13 @@ macro_rules! impl_options_convenience_methods {
             pub fn with_client_registry(&self, registry: &baml::ClientRegistry) -> Self {
                 self.with_options(self.options.clone().with_client_registry(registry))
             }
+
+            pub fn with_on_tick<F>(&self, callback: F) -> Self
+            where
+                F: Fn(&baml::FunctionLog) + Send + Sync + 'static,
+            {
+                self.with_options(self.options.clone().with_on_tick(callback))
+            }
         }
     };
 }
@@ -97,6 +104,20 @@ macro_rules! baml_function_sync {
             pub fn parse_stream(&self, response: &str) -> Result<$stream_ret, BamlError> {
                 get_runtime().parse(stringify!($name), response, true)
             }
+
+            pub fn build_request(&self, $($param: $ptype),*) -> Result<baml::HTTPRequest, BamlError> {
+                let args = self.options.to_baml_args()
+                    $(.arg(stringify!($param), $param.baml_encode()))*
+                    .arg("stream", false);
+                get_runtime().build_request(stringify!($name), &args)
+            }
+
+            pub fn build_request_stream(&self, $($param: $ptype),*) -> Result<baml::HTTPRequest, BamlError> {
+                let args = self.options.to_baml_args()
+                    $(.arg(stringify!($param), $param.baml_encode()))*
+                    .arg("stream", true);
+                get_runtime().build_request_stream(stringify!($name), &args)
+            }
         }
 
         // Builder convenience methods (separate impl block via macro)
@@ -108,11 +129,7 @@ macro_rules! baml_function_sync {
 // Generate function structs
 // =============================================================================
 
-baml_function_sync!(
-    ResolveConflict(
-        files: &[types::ConflictInput],
-    ) -> (stream_types::ConflictResolution, types::ConflictResolution)
-);
+baml_function_sync!(ResolveConflict(files: &[types::ConflictInput], ) -> (stream_types::ConflictResolution, types::ConflictResolution));
 
 // =============================================================================
 // Client Struct

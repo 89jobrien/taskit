@@ -14,8 +14,14 @@ memory.mcpmem*
 # handoff-begin
 .ctx/*
 !.ctx/HANDOFF.*.yaml
-.ctx/HANDOFF.*.state.yaml
 !.ctx/handoff.*.config.toml.example
+.ctx/HANDOFF.*.state.yaml
+.ctx/HANDOFF.*.*.state.yaml
+.ctx/HANDOFF.*.state.json
+.ctx/HANDOFF.*.*.state.json
+.ctx/HANDOFF.godmode.*.yaml
+.ctx/HANDOFF.md
+.ctx/HANDOVER.md
 .ctx/.initialized
 # handoff-end
 docs/dist/

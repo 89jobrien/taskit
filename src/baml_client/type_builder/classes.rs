@@ -11,22 +11,22 @@
 /// Access fields via methods: `builder.field_name()`
 
 pub struct ConflictInputClassBuilder {
-    inner: baml::ClassBuilder,
+    inner: ::baml::ClassBuilder,
 }
 
 impl ConflictInputClassBuilder {
     /// Create wrapper from runtime ClassBuilder.
-    pub(crate) fn new(inner: baml::ClassBuilder) -> Self {
+    pub(crate) fn new(inner: ::baml::ClassBuilder) -> Self {
         Self { inner }
     }
 
     /// Get the underlying ClassBuilder.
-    pub fn inner(&self) -> &baml::ClassBuilder {
+    pub fn inner(&self) -> &::baml::ClassBuilder {
         &self.inner
     }
 
     /// Get the class as a type definition.
-    pub fn r#type(&self) -> baml::TypeDef {
+    pub fn r#type(&self) -> ::baml::TypeDef {
         self.inner
             .as_type()
             .expect("ConflictInput is statically defined in .baml and should always have a type")
@@ -37,28 +37,28 @@ impl ConflictInputClassBuilder {
     // =========================================================================
 
     /// Access the `path` field builder.
-    pub fn property_path(&self) -> baml::ClassPropertyBuilder {
+    pub fn property_path(&self) -> ::baml::ClassPropertyBuilder {
         self.inner.get_property("path").expect(
             "ConflictInput.path is statically defined in .baml and should always be present",
         )
     }
 
     /// Access the `ours` field builder.
-    pub fn property_ours(&self) -> baml::ClassPropertyBuilder {
+    pub fn property_ours(&self) -> ::baml::ClassPropertyBuilder {
         self.inner.get_property("ours").expect(
             "ConflictInput.ours is statically defined in .baml and should always be present",
         )
     }
 
     /// Access the `theirs` field builder.
-    pub fn property_theirs(&self) -> baml::ClassPropertyBuilder {
+    pub fn property_theirs(&self) -> ::baml::ClassPropertyBuilder {
         self.inner.get_property("theirs").expect(
             "ConflictInput.theirs is statically defined in .baml and should always be present",
         )
     }
 
     /// Access the `base` field builder.
-    pub fn property_base(&self) -> baml::ClassPropertyBuilder {
+    pub fn property_base(&self) -> ::baml::ClassPropertyBuilder {
         self.inner.get_property("base").expect(
             "ConflictInput.base is statically defined in .baml and should always be present",
         )
@@ -71,22 +71,22 @@ impl ConflictInputClassBuilder {
 /// Access fields via methods: `builder.field_name()`
 
 pub struct ConflictResolutionClassBuilder {
-    inner: baml::ClassBuilder,
+    inner: ::baml::ClassBuilder,
 }
 
 impl ConflictResolutionClassBuilder {
     /// Create wrapper from runtime ClassBuilder.
-    pub(crate) fn new(inner: baml::ClassBuilder) -> Self {
+    pub(crate) fn new(inner: ::baml::ClassBuilder) -> Self {
         Self { inner }
     }
 
     /// Get the underlying ClassBuilder.
-    pub fn inner(&self) -> &baml::ClassBuilder {
+    pub fn inner(&self) -> &::baml::ClassBuilder {
         &self.inner
     }
 
     /// Get the class as a type definition.
-    pub fn r#type(&self) -> baml::TypeDef {
+    pub fn r#type(&self) -> ::baml::TypeDef {
         self.inner.as_type().expect(
             "ConflictResolution is statically defined in .baml and should always have a type",
         )
@@ -97,13 +97,13 @@ impl ConflictResolutionClassBuilder {
     // =========================================================================
 
     /// Access the `resolved` field builder.
-    pub fn property_resolved(&self) -> baml::ClassPropertyBuilder {
+    pub fn property_resolved(&self) -> ::baml::ClassPropertyBuilder {
         self.inner.get_property("resolved")
             .expect("ConflictResolution.resolved is statically defined in .baml and should always be present")
     }
 
     /// Access the `needs_human` field builder.
-    pub fn property_needs_human(&self) -> baml::ClassPropertyBuilder {
+    pub fn property_needs_human(&self) -> ::baml::ClassPropertyBuilder {
         self.inner.get_property("needs_human")
             .expect("ConflictResolution.needs_human is statically defined in .baml and should always be present")
     }
@@ -115,22 +115,22 @@ impl ConflictResolutionClassBuilder {
 /// Access fields via methods: `builder.field_name()`
 
 pub struct ResolvedConflictClassBuilder {
-    inner: baml::ClassBuilder,
+    inner: ::baml::ClassBuilder,
 }
 
 impl ResolvedConflictClassBuilder {
     /// Create wrapper from runtime ClassBuilder.
-    pub(crate) fn new(inner: baml::ClassBuilder) -> Self {
+    pub(crate) fn new(inner: ::baml::ClassBuilder) -> Self {
         Self { inner }
     }
 
     /// Get the underlying ClassBuilder.
-    pub fn inner(&self) -> &baml::ClassBuilder {
+    pub fn inner(&self) -> &::baml::ClassBuilder {
         &self.inner
     }
 
     /// Get the class as a type definition.
-    pub fn r#type(&self) -> baml::TypeDef {
+    pub fn r#type(&self) -> ::baml::TypeDef {
         self.inner
             .as_type()
             .expect("ResolvedConflict is statically defined in .baml and should always have a type")
@@ -141,27 +141,27 @@ impl ResolvedConflictClassBuilder {
     // =========================================================================
 
     /// Access the `path` field builder.
-    pub fn property_path(&self) -> baml::ClassPropertyBuilder {
+    pub fn property_path(&self) -> ::baml::ClassPropertyBuilder {
         self.inner.get_property("path").expect(
             "ResolvedConflict.path is statically defined in .baml and should always be present",
         )
     }
 
     /// Access the `content` field builder.
-    pub fn property_content(&self) -> baml::ClassPropertyBuilder {
+    pub fn property_content(&self) -> ::baml::ClassPropertyBuilder {
         self.inner.get_property("content").expect(
             "ResolvedConflict.content is statically defined in .baml and should always be present",
         )
     }
 
     /// Access the `confidence` field builder.
-    pub fn property_confidence(&self) -> baml::ClassPropertyBuilder {
+    pub fn property_confidence(&self) -> ::baml::ClassPropertyBuilder {
         self.inner.get_property("confidence")
             .expect("ResolvedConflict.confidence is statically defined in .baml and should always be present")
     }
 
     /// Access the `rationale` field builder.
-    pub fn property_rationale(&self) -> baml::ClassPropertyBuilder {
+    pub fn property_rationale(&self) -> ::baml::ClassPropertyBuilder {
         self.inner.get_property("rationale")
             .expect("ResolvedConflict.rationale is statically defined in .baml and should always be present")
     }

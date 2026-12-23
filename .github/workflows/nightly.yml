@@ -21,11 +21,7 @@ jobs:
         with:
           tool: cargo-audit
       - name: cargo audit
-        id: audit
         run: cargo audit
-      - name: Flag audit failure
-        if: always() && steps.audit.outcome == 'failure'
-        run: echo "::warning title=nightly audit failed::cargo audit reported findings"
 
   deny:
     name: cargo deny
@@ -33,11 +29,7 @@ jobs:
     continue-on-error: true
     steps:
       - uses: actions/checkout@v5
-      - id: deny
-        uses: EmbarkStudios/cargo-deny-action@v2
-      - name: Flag deny failure
-        if: always() && steps.deny.outcome == 'failure'
-        run: echo "::warning title=nightly deny failed::cargo deny reported violations"
+      - uses: EmbarkStudios/cargo-deny-action@v2
 
   geiger:
     name: unsafe audit (cargo-geiger)
@@ -50,7 +42,6 @@ jobs:
       - name: install cargo-geiger
         run: cargo install cargo-geiger --locked
       - name: cargo geiger
-        id: geiger
         run: |
           cargo geiger 2>&1 | tee geiger-report.txt
           {
@@ -65,9 +56,6 @@ jobs:
           name: geiger-report
           path: geiger-report.txt
           retention-days: 30
-      - name: Flag geiger failure
-        if: always() && steps.geiger.outcome == 'failure'
-        run: echo "::warning title=nightly geiger failed::cargo geiger did not complete"
 
   coverage:
     name: coverage check
@@ -83,7 +71,6 @@ jobs:
         with:
           tool: cargo-nextest,cargo-llvm-cov
       - name: cargo llvm-cov
-        id: coverage
         run: |
           cargo llvm-cov nextest --all-targets --lcov --output-path lcov.info
           cargo llvm-cov report --summary-only 2>&1 | tee coverage-summary.txt
@@ -99,9 +86,6 @@ jobs:
           name: lcov
           path: lcov.info
           retention-days: 30
-      - name: Flag coverage failure
-        if: always() && steps.coverage.outcome == 'failure'
-        run: echo "::warning title=nightly coverage failed::cargo llvm-cov did not complete"
 
   mutants:
     name: mutation testing (cargo-mutants)
@@ -115,11 +99,7 @@ jobs:
       - name: install cargo-mutants
         run: cargo install cargo-mutants --locked
       - name: cargo mutants
-        id: mutants
         run: cargo mutants --timeout 60
-      - name: Flag mutants failure
-        if: always() && steps.mutants.outcome == 'failure'
-        run: echo "::warning title=nightly mutants failed::cargo mutants reported missed mutants or errors"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
